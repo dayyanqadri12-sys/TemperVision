@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+pillow
+opencv-python
+numpy
+sqlalchemy
+pwdlib[argon2]
+PyJWT
+email-validator
+psycopg[binary]
+python-dotenv
+alembic

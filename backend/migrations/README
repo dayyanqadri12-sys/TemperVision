@@ -1,0 +1,4 @@
+TamperVision database migrations.
+
+Run from the project root:
+    .\.venv\Scripts\python.exe -m alembic upgrade head

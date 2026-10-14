@@ -1,0 +1,15 @@
+{
+  "name": "tampervision",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "supabase": "supabase",
+    "db:push": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/supabase-remote.ps1 db push",
+    "db:push:dry-run": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/supabase-remote.ps1 db push --dry-run",
+    "db:migration:new": "supabase migration new",
+    "db:migration:list": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/supabase-remote.ps1 migration list"
+  },
+  "devDependencies": {
+    "supabase": "^2.120.0"
+  }
+}

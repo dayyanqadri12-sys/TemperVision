@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a;
+  background: #f8f9fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f8f9fc;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: white;
+  background: #2563eb;
+}
+
+.forensic-grid {
+  background-color: #f8f9fc;
+  background-image:
+    linear-gradient(rgba(79, 112, 189, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 112, 189, 0.075) 1px, transparent 1px),
+    linear-gradient(rgba(79, 112, 189, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 112, 189, 0.035) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+}
+
+.card-glow::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(circle at 74% 0%, rgba(37, 99, 235, 0.13), transparent 33%);
+}
+
+.scanline {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -30%;
+  width: 22%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.6), transparent);
+  box-shadow: 0 0 14px rgba(96, 165, 250, 0.5);
+  animation: scan 5.5s linear infinite;
+}
+
+.corner-bracket {
+  position: absolute;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  border-color: rgba(37, 99, 235, 0.42);
+}
+
+.corner-bracket-tl {
+  top: -14px;
+  left: -14px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.corner-bracket-br {
+  right: -14px;
+  bottom: -14px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.google-mark {
+  color: transparent;
+  background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 0 42%, #fbbc05 0 67%, #ea4335 0 83%, #4285f4 0);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.auth-select option {
+  color: #e2e8f0;
+  background: #15181e;
+}
+
+.status-pulse {
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.dashboard-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chart-grid {
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    #e8edf5 calc(25% - 1px),
+    #e8edf5 25%
+  );
+}
+
+@keyframes scan {
+  from { transform: translateX(0); }
+  to { transform: translateX(590%); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline,
+  .status-pulse {
+    animation: none;
+  }
+}
