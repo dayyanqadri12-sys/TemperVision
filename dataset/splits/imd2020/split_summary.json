@@ -1,0 +1,24 @@
+{
+  "random_seed": 42,
+  "strategy": "grouped split by original image to prevent data leakage",
+  "splits": {
+    "train": {
+      "groups": 290,
+      "rows": 1703,
+      "authentic": 290,
+      "manipulated": 1413
+    },
+    "validation": {
+      "groups": 62,
+      "rows": 351,
+      "authentic": 62,
+      "manipulated": 289
+    },
+    "test": {
+      "groups": 62,
+      "rows": 370,
+      "authentic": 62,
+      "manipulated": 308
+    }
+  }
+}

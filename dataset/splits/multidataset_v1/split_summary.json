@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "name": "multidataset_v1",
+  "sources": {
+    "imd2020": "D:\\TemperVision\\dataset\\splits\\imd2020_cycle2_diverse",
+    "columbia": "D:\\TemperVision\\dataset\\splits\\columbia_v1"
+  },
+  "coverage_included": false,
+  "train_rows": 36590,
+  "validation_rows": 611,
+  "counts": {
+    "train:columbia:0": 146,
+    "train:columbia:1": 144,
+    "train:imd2020:0": 34852,
+    "train:imd2020:1": 1448,
+    "validation:columbia:0": 37,
+    "validation:columbia:1": 36,
+    "validation:imd2020:0": 269,
+    "validation:imd2020:1": 269
+  },
+  "train_validation_image_overlap": 0,
+  "train_validation_group_overlap": 0,
+  "train_csv_sha256": "f895b0779821b8a6144a3d750a3051f999ca03a73b50ab3b69579dc2dd4db724",
+  "validation_csv_sha256": "8bf0a50c9fbd52c81e2fa9436ff29e79ebe1b72d9d57cc2a99b4cf6a2eb48cd8"
+}

@@ -1,0 +1,63 @@
+{
+  "checkpoint": "D:\\TemperVision\\outputs\\checkpoints\\segmenter_multidataset_v3_highres320\\best_segmenter.pt",
+  "checkpoint_epoch": 1,
+  "validation_csv": "D:\\TemperVision\\dataset\\splits\\multidataset_v2\\validation.csv",
+  "validation_samples": 1060,
+  "threshold_candidates": 33,
+  "maximum_authentic_false_positive_rate": 0.1,
+  "default_threshold": {
+    "threshold": 0.5,
+    "manipulated_dice": 0.3521897792816162,
+    "manipulated_iou": 0.26065993309020996,
+    "pixel_precision": 0.41479398023491054,
+    "pixel_recall": 0.5024940420691724,
+    "authentic_false_positive_rate": 0.055032070726156235,
+    "authentic_clean_score": 0.9449679292738438,
+    "edited_percent_mae": 7.403478026390076,
+    "localization_score": 0.47074540928006176,
+    "manipulated_samples": 588,
+    "authentic_samples": 472
+  },
+  "best_dice_threshold": {
+    "threshold": 0.425,
+    "manipulated_dice": 0.35487404465675354,
+    "manipulated_iou": 0.2593111991882324,
+    "pixel_precision": 0.3789123108438512,
+    "pixel_recall": 0.5494692722173086,
+    "authentic_false_positive_rate": 0.0698120966553688,
+    "authentic_clean_score": 0.9301879033446312,
+    "edited_percent_mae": 8.587098121643066,
+    "localization_score": 0.46993681639432905,
+    "manipulated_samples": 588,
+    "authentic_samples": 472
+  },
+  "best_localization_score_threshold": {
+    "threshold": 0.475,
+    "manipulated_dice": 0.35368573665618896,
+    "manipulated_iou": 0.26068660616874695,
+    "pixel_precision": 0.40256510285317926,
+    "pixel_recall": 0.5185472518774549,
+    "authentic_false_positive_rate": 0.05968857556581497,
+    "authentic_clean_score": 0.940311424434185,
+    "edited_percent_mae": 7.767637073993683,
+    "localization_score": 0.4710108742117882,
+    "manipulated_samples": 588,
+    "authentic_samples": 472
+  },
+  "selected_validation_metrics": {
+    "threshold": 0.425,
+    "manipulated_dice": 0.35487404465675354,
+    "manipulated_iou": 0.2593111991882324,
+    "pixel_precision": 0.3789123108438512,
+    "pixel_recall": 0.5494692722173086,
+    "authentic_false_positive_rate": 0.0698120966553688,
+    "authentic_clean_score": 0.9301879033446312,
+    "edited_percent_mae": 8.587098121643066,
+    "localization_score": 0.46993681639432905,
+    "manipulated_samples": 588,
+    "authentic_samples": 472
+  },
+  "selected_threshold": 0.425,
+  "selection_rule": "maximum manipulated Dice subject to authentic false-positive-area limit",
+  "test_set_used": false
+}

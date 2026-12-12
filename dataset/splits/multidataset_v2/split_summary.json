@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "name": "multidataset_v2",
+  "sources": {
+    "imd2020": "D:\\TemperVision\\dataset\\splits\\imd2020_cycle2_diverse",
+    "columbia": "D:\\TemperVision\\dataset\\splits\\columbia_v1",
+    "casiav1": "D:\\TemperVision\\dataset\\splits\\casiav1_v1",
+    "synthetic_copymove": "D:\\TemperVision\\dataset\\splits\\synthetic_copymove_v1"
+  },
+  "coverage_included": false,
+  "train_rows": 38761,
+  "validation_rows": 1060,
+  "counts": {
+    "train:casiav1:0": 634,
+    "train:casiav1:1": 737,
+    "train:columbia:0": 146,
+    "train:columbia:1": 144,
+    "train:imd2020:0": 34852,
+    "train:imd2020:1": 1448,
+    "train:synthetic_copymove:1": 800,
+    "validation:casiav1:0": 166,
+    "validation:casiav1:1": 183,
+    "validation:columbia:0": 37,
+    "validation:columbia:1": 36,
+    "validation:imd2020:0": 269,
+    "validation:imd2020:1": 269,
+    "validation:synthetic_copymove:1": 100
+  },
+  "train_validation_image_overlap": 0,
+  "train_validation_group_overlap": 0,
+  "train_csv_sha256": "b1931ae671cebcc5d40450fd02cee5da02c8f589cc340fe8e01921a349d8edc6",
+  "validation_csv_sha256": "a9f3506af51d2d1a9c6cbf1eb83725e14f56e5a71b3406f8d11ffc6293baad01"
+}

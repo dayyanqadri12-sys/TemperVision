@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "dataset": "synthetic_copy_move_v1",
+  "purpose": "training and validation only; deterministic target-mask generation",
+  "source_split_root": "D:\\TemperVision\\dataset\\splits\\imd2020_cycle2_diverse",
+  "seed": 20261205,
+  "canvas_size": 512,
+  "train_rows": 800,
+  "validation_rows": 100,
+  "source_overlap": 0,
+  "mean_edited_percent": 4.179658677842882,
+  "minimum_edited_percent": 0.7724761962890625,
+  "maximum_edited_percent": 14.145660400390625,
+  "train_csv_sha256": "1e7b007f469d24da2a2ea35ec985009e5b27e27721e599a2fe8da198fc44da61",
+  "validation_csv_sha256": "c1575492ddf0e102092d821eb140076235a6e42084e3b347190bc5f8a891feec"
+}

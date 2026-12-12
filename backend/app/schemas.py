@@ -61,3 +61,43 @@ class AuthResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
+
+class AnalysisResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    original_filename: str
+    content_type: str
+    file_size: int
+    status: str
+    verdict: str | None
+    manipulated_probability: float | None
+    confidence: float | None
+    edited_percent: float | None
+    error_message: str | None
+    created_at: datetime
+    completed_at: datetime | None
+    original_url: str
+    mask_url: str | None
+    heatmap_url: str | None
+    overlay_url: str | None
+    report_url: str | None
+
+
+class TrendPoint(BaseModel):
+    date: str
+    authentic: int
+    manipulated: int
+
+
+class DashboardResponse(BaseModel):
+    total_analyses: int
+    manipulated_found: int
+    authentic_found: int
+    reports_generated: int
+    average_confidence: float | None
+    processing: int
+    failed: int
+    trends: list[TrendPoint]
+    recent: list[AnalysisResponse]

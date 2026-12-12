@@ -1,0 +1,25 @@
+{
+  "strategy": "all verified non-holdout authentic images in training; balanced validation and test unchanged",
+  "recommended_sampler": "balanced-epoch",
+  "external_holdout_images": 473,
+  "splits": {
+    "train": {
+      "rows": 36230,
+      "authentic": 34817,
+      "manipulated": 1413,
+      "sha256": "7f3ae42087b20abc629a0cdf8a68dedf01e82e388ceb12cdb54b9973a61654da"
+    },
+    "validation": {
+      "rows": 578,
+      "authentic": 289,
+      "manipulated": 289,
+      "sha256": "7657bb168560e352fc3fe65da5e8dbdc9c19f5ccde8288f52bec542dd88dc8bb"
+    },
+    "test": {
+      "rows": 616,
+      "authentic": 308,
+      "manipulated": 308,
+      "sha256": "a9e5de17b28c603cbfb78a773bde9840949ee8a05cabb11c59f169038114d299"
+    }
+  }
+}

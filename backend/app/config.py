@@ -6,6 +6,9 @@ from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_ROOT = PROJECT_ROOT / "backend"
+UPLOAD_ROOT = PROJECT_ROOT / "uploads" / "analyses"
+ANALYSIS_OUTPUT_ROOT = PROJECT_ROOT / "outputs" / "analyses"
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 # Local secrets live in D:\TemperVision\.env and are never committed to Git.
 load_dotenv(PROJECT_ROOT / ".env")

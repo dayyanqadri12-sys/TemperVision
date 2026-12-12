@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import models
 from .database import Base, engine
 from .routes.auth import router as auth_router
+from .routes.analyses import router as analyses_router
 
 
 @asynccontextmanager
@@ -28,6 +29,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(analyses_router)
 
 
 @app.get("/")

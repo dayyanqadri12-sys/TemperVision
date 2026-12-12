@@ -1,6 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { FileImage, ImagePlus, Info, LockKeyhole, Trash2, UploadCloud } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import PageHeader from '../components/dashboard/PageHeader.jsx'
+import { createAnalysis } from '../services/analysisApi.js'
 
 const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp'])
 const maximumFileSize = 10 * 1024 * 1024
@@ -11,11 +13,13 @@ function formatBytes(bytes) {
 }
 
 export default function UploadPage() {
+  const navigate = useNavigate()
   const inputId = useId()
   const inputRef = useRef(null)
   const [file, setFile] = useState(null)
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : ''), [file])
 
   useEffect(() => {
@@ -49,12 +53,25 @@ export default function UploadPage() {
     if (inputRef.current) inputRef.current.value = ''
   }
 
+  const startAnalysis = async () => {
+    if (!file || submitting) return
+    setSubmitting(true)
+    setError('')
+    try {
+      const analysis = await createAnalysis(file)
+      navigate(`/processing?id=${analysis.id}`)
+    } catch (requestError) {
+      setError(requestError.message)
+      setSubmitting(false)
+    }
+  }
+
   return (
     <>
       <PageHeader
         eyebrow="New analysis"
         title="Prepare an image for verification"
-        description="Choose and preview an image locally. The image is not uploaded or analyzed in this phase."
+        description="Choose an image, verify the preview, and submit it to the TamperVision AI pipeline."
       />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -98,7 +115,7 @@ export default function UploadPage() {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-600"><FileImage size={18} /></span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-slate-800">{file.name}</p>
-                    <p className="mt-1 text-[10px] text-slate-400">{formatBytes(file.size)} · local preview only</p>
+                    <p className="mt-1 text-[10px] text-slate-400">{formatBytes(file.size)} · ready for secure analysis</p>
                   </div>
                 </div>
                 <button type="button" onClick={clearFile} className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 px-3 text-[10px] font-bold text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600">
@@ -118,15 +135,16 @@ export default function UploadPage() {
             <ul className="mt-4 space-y-3 text-xs leading-5 text-slate-500">
               <li className="flex gap-2"><Info size={15} className="mt-0.5 shrink-0 text-blue-500" />Supported formats: JPG, PNG and WEBP.</li>
               <li className="flex gap-2"><Info size={15} className="mt-0.5 shrink-0 text-blue-500" />Maximum local preview size: 10 MB.</li>
-              <li className="flex gap-2"><LockKeyhole size={15} className="mt-0.5 shrink-0 text-emerald-500" />The selected file stays in your browser.</li>
+              <li className="flex gap-2"><LockKeyhole size={15} className="mt-0.5 shrink-0 text-emerald-500" />Only your signed-in account can access saved evidence.</li>
             </ul>
           </section>
 
-          <section className="rounded-xl border border-amber-200 bg-amber-50 p-5">
-            <p className="font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-amber-700">Analysis phase not enabled</p>
-            <p className="mt-2 text-xs leading-5 text-amber-800/80">Image processing and AI verification will be implemented separately so each step can be explained and tested.</p>
-            <button type="button" disabled className="mt-4 flex h-10 w-full cursor-not-allowed items-center justify-center rounded-lg bg-amber-200 text-[11px] font-bold text-amber-600">
-              Start analysis — unavailable
+          <section className="rounded-xl border border-blue-200 bg-blue-50 p-5">
+            <p className="font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-blue-700">AI analysis</p>
+            <p className="mt-2 text-xs leading-5 text-blue-900/70">The classifier will estimate authenticity and the localizer will generate a candidate manipulation heatmap.</p>
+            {error && <p role="alert" className="mt-3 text-xs font-semibold text-red-600">{error}</p>}
+            <button type="button" disabled={!file || submitting} onClick={startAnalysis} className="mt-4 flex h-10 w-full items-center justify-center rounded-lg bg-blue-600 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-200">
+              {submitting ? 'Uploading image…' : 'Start analysis'}
             </button>
           </section>
         </aside>

@@ -1,0 +1,30 @@
+{
+  "ensemble": "single checkpoint adapter",
+  "checkpoints": [
+    "D:\\TemperVision\\outputs\\checkpoints\\classifier_multidataset_v3_forensic\\best_classifier.pt"
+  ],
+  "weights": [
+    1.0
+  ],
+  "validation_csv": "D:\\TemperVision\\dataset\\splits\\multidataset_v2\\validation.csv",
+  "validation_samples": 1060,
+  "selected_validation_metrics": {
+    "threshold": 0.41790637373924255,
+    "accuracy": 0.6754716981132075,
+    "precision": 0.6986970684039088,
+    "recall": 0.7295918367346939,
+    "specificity": 0.6080508474576272,
+    "balanced_accuracy": 0.6688213420961605,
+    "f1_manipulated": 0.7138103161397671,
+    "f1_authentic": 0.6252723311546841,
+    "macro_f1": 0.6695413236472256,
+    "true_positive": 429,
+    "true_negative": 287,
+    "false_positive": 185,
+    "false_negative": 159
+  },
+  "selected_threshold": 0.41790637373924255,
+  "selection_rule": "maximum validation macro_f1",
+  "test_set_used": false,
+  "source_threshold_report": "D:\\TemperVision\\outputs\\checkpoints\\classifier_multidataset_v3_forensic\\threshold_analysis.json"
+}

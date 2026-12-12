@@ -1,0 +1,55 @@
+{
+  "dataset_root": "D:\\TemperVision\\dataset\\raw\\imd2020\\extracted",
+  "group_count": 414,
+  "original_count": 414,
+  "manipulated_count": 2010,
+  "mask_count": 2010,
+  "missing_masks": [],
+  "corrupt_files": [],
+  "dimension_mismatches": [],
+  "soft_mask_count": 5,
+  "soft_masks": [
+    {
+      "path": "D:\\TemperVision\\dataset\\raw\\imd2020\\extracted\\1aeqsl\\c8wtjmm_0_mask.png",
+      "unique_value_count": 242,
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "path": "D:\\TemperVision\\dataset\\raw\\imd2020\\extracted\\1anq2a\\c8z4ldo_0_mask.png",
+      "unique_value_count": 94,
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "path": "D:\\TemperVision\\dataset\\raw\\imd2020\\extracted\\1awq0s\\c91h8oi_0_mask.png",
+      "unique_value_count": 84,
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "path": "D:\\TemperVision\\dataset\\raw\\imd2020\\extracted\\1d860v\\c9nxx81_0_mask.png",
+      "unique_value_count": 254,
+      "minimum": 0,
+      "maximum": 255
+    },
+    {
+      "path": "D:\\TemperVision\\dataset\\raw\\imd2020\\extracted\\z14\\00030_fake_mask.png",
+      "unique_value_count": 3,
+      "minimum": 0,
+      "maximum": 255
+    }
+  ],
+  "manipulated_area_percent": {
+    "minimum": 0.0085,
+    "median": 4.654,
+    "mean": 7.5753,
+    "maximum": 88.2603
+  },
+  "preview": {
+    "group_id": "1b40l4",
+    "image": "c93gtrk_0.jpg",
+    "manipulated_area_percent": 4.6556
+  },
+  "valid": true
+}

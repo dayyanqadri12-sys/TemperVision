@@ -18,6 +18,7 @@ venv/
 .ruff_cache/
 .npm-cache/
 .pip-tmp/
+.torch-cache/
 .supabase-home/
 supabase/.temp/
 
@@ -36,3 +37,24 @@ Thumbs.db
 *.sqlite3
 uploads/*
 outputs/*
+!outputs/checkpoints/
+outputs/checkpoints/*
+!outputs/checkpoints/classifier_multidataset_v3_forensic/
+outputs/checkpoints/classifier_multidataset_v3_forensic/*
+!outputs/checkpoints/classifier_multidataset_v3_forensic/best_classifier.pt
+!outputs/checkpoints/classifier_multidataset_v3_forensic/ensemble_compatible_report.json
+!outputs/checkpoints/classifier_multidataset_v3_forensic/threshold_analysis.json
+!outputs/checkpoints/segmenter_multidataset_v3_highres320/
+outputs/checkpoints/segmenter_multidataset_v3_highres320/*
+!outputs/checkpoints/segmenter_multidataset_v3_highres320/best_segmenter.pt
+!outputs/checkpoints/segmenter_multidataset_v3_highres320/threshold_analysis.json
+
+# Research datasets (download locally; never commit large archives/images)
+dataset/raw/
+dataset/external/*/package/
+dataset/external/*/images/
+dataset/external/*/masks/
+dataset/external/*/official_repository/
+dataset/generated/*/images/
+dataset/generated/*/masks/
+dataset/external/*/download_*

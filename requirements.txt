@@ -4,6 +4,9 @@ python-multipart
 pillow
 opencv-python
 numpy
+torch
+torchvision
+pyarrow==18.1.0
 sqlalchemy
 pwdlib[argon2]
 PyJWT
@@ -11,3 +14,4 @@ email-validator
 psycopg[binary]
 python-dotenv
 alembic
+httpx

@@ -1,0 +1,28 @@
+{
+  "random_seed": 20261203,
+  "strategy": "fresh group split; balanced validation/test; all remaining verified authentic images rotated through training with balanced-epoch sampler",
+  "fresh_model_required": true,
+  "splits": {
+    "train": {
+      "groups": 290,
+      "rows": 36300,
+      "authentic": 34852,
+      "manipulated": 1448,
+      "sha256": "475a2147911e91597d1e8538c1bf4522e688d5146d84d5300c2bfa3245b8c245"
+    },
+    "validation": {
+      "groups": 62,
+      "rows": 538,
+      "authentic": 269,
+      "manipulated": 269,
+      "sha256": "b49747836f534bc5b2be1f734270e57a4a71498fe7d63e4169f4974a87ab4cee"
+    },
+    "test": {
+      "groups": 62,
+      "rows": 586,
+      "authentic": 293,
+      "manipulated": 293,
+      "sha256": "c7de5ebf65a31dd95ce1eb2b76dd64ba49e28c8d7bdbfd708464748854708e80"
+    }
+  }
+}

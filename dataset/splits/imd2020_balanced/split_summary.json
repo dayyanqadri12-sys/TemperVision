@@ -1,0 +1,30 @@
+{
+  "random_seed": 42,
+  "strategy": "preserve original group splits and add disjoint official authentic images until both classes are equal",
+  "source_split_root": "dataset/splits/imd2020",
+  "authentic_source_root": "dataset/raw/imd2020/real_images_extracted",
+  "verified_authentic_images": 35000,
+  "splits": {
+    "train": {
+      "rows": 2826,
+      "authentic": 1413,
+      "manipulated": 1413,
+      "added_official_authentic": 1123,
+      "sha256": "cdfc5fa3cfd162e44f491f8501dcffbfaea40db2ef6f1b433fce999344f8ae56"
+    },
+    "validation": {
+      "rows": 578,
+      "authentic": 289,
+      "manipulated": 289,
+      "added_official_authentic": 227,
+      "sha256": "7657bb168560e352fc3fe65da5e8dbdc9c19f5ccde8288f52bec542dd88dc8bb"
+    },
+    "test": {
+      "rows": 616,
+      "authentic": 308,
+      "manipulated": 308,
+      "added_official_authentic": 246,
+      "sha256": "a9e5de17b28c603cbfb78a773bde9840949ee8a05cabb11c59f169038114d299"
+    }
+  }
+}
